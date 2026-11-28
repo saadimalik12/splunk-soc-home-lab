@@ -1,6 +1,6 @@
 # SOC Home Lab: Threat Simulation, Splunk Ingestion & MITRE ATT&CK Detection
 
-Hands-on Security Operations Center (SOC) home lab demonstrating threat simulation, XML Windows log forwarding into Splunk (`index="soc_lab"`), `rex`/`xmlkv` field extraction, and detection queries mapped to **MITRE ATT&CK**.
+Hands-on Security Operations Center (SOC) home lab demonstrating threat simulation, XML Windows log forwarding into Splunk (`index="soc_lab"`), `rex` field extraction, and detection queries mapped to **MITRE ATT&CK**.
 
 ## Lab Architecture
 * **Splunk Enterprise Host:** Log indexing (`soc_lab`), SPL detection engineering, and query tuning
@@ -20,14 +20,14 @@ Hands-on Security Operations Center (SOC) home lab demonstrating threat simulati
 ### 1. Brute Force (`MITRE T1110`)
 Simulated failed network/SMB authentication attempts (`LogonType=3`) from Kali (`192.168.133.135`) targeting `Administrator` on `DESKTOP-LA2GE63`, observed in `EventID 4625` with time-windowed aggregation to separate automated guessing from isolated typos.
 
-![Brute Force Stats](screenshots/10_splunk_t1110_brute_force_stats.png)
+![Brute Force Raw XML](08_splunk_event_4625_raw_xml.png)
 
 ### 2. Encoded / Hidden PowerShell Execution (`MITRE T1059.001`)
 Executed `powershell.exe -NoP -NonI -W Hidden -EncodedCommand ...` spawned from `cmd.exe` on `DESKTOP-LA2GE63`, extracted XML `<Data>` fields via `rex`, and filtered for obfuscation/evasion flags.
 
-![PowerShell Extracted](screenshots/06_splunk_t1059_001_powershell_extracted.png)
+![PowerShell Extracted](06_splunk_t1059_001_powershell_extracted.png)
 
 ### 3. Reverse Shell / Outbound Connection (`MITRE T1059` / `T1571`)
 Tested outbound connection telemetry and hunting queries targeting `192.168.133.135` / port `4444` and socket/command patterns (`TCPClient`, `System.Net.Sockets`), alongside investigation steps for correlating process and network logs.
 
-![Outbound Events](screenshots/07_splunk_t1059_t1571_outbound_events.png)
+![Outbound Events](07_splunk_t1059_t1571_outbound_events.png)
