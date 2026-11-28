@@ -1,0 +1,7 @@
+index="soc_lab" ("<EventID>4688</EventID>" OR "<EventID>1</EventID>") powershell
+| rex "<Data Name='CommandLine'>(?<cmd_line>[^<]+)</Data>"
+| rex "<Data Name='NewProcessName'>(?<proc_image>[^<]+)</Data>"
+| rex "<Data Name='ParentProcessName'>(?<parent_image>[^<]+)</Data>"
+| where match(lower(cmd_line), "encodedcommand|\-enc\b|\-w\s+hidden|\-windowstyle\s+hidden|\-nop\b|\-noprofile")
+| stats count as hits, values(parent_image) as parent_procs, values(proc_image) as child_procs, values(cmd_line) as cmdlines by host
+| sort - hits
