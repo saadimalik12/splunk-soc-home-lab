@@ -1,0 +1,9 @@
+index="soc_lab" "<EventID>4625</EventID>"
+| rex "<Data Name='TargetUserName'>(?<target_user>[^<]+)</Data>"
+| rex "<Data Name='IpAddress'>(?<src_ip>[^<]+)</Data>"
+| rex "<Data Name='WorkstationName'>(?<workstation>[^<]+)</Data>"
+| rex "<Data Name='LogonType'>(?<logon_type>[^<]+)</Data>"
+| bin _time span=5m
+| stats count as failed_attempts, values(target_user) as target_users, values(workstation) as workstations, values(logon_type) as logon_types by _time, host, src_ip
+| where failed_attempts >= 5
+| sort - failed_attempts
