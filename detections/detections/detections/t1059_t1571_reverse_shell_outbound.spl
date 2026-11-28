@@ -1,9 +1,0 @@
-index="soc_lab" (TCPClient OR "System.Net.Sockets" OR ":4444" OR " 4444")
-| rex "<Data Name='CommandLine'>(?<cmd_line>[^<]+)</Data>"
-| rex "<Data Name='ScriptBlockText'>(?<script_block>[^<]+)</Data>"
-| rex "<Data Name='Image'>(?<image_proc>[^<]+)</Data>"
-| rex "<Data Name='NewProcessName'>(?<new_proc>[^<]+)</Data>"
-| rex "<Data Name='DestinationIp'>(?<dst_ip>[^<]+)</Data>"
-| rex "<Data Name='DestinationPort'>(?<dst_port>[^<]+)</Data>"
-| eval proc=coalesce(image_proc, new_proc), payload=coalesce(cmd_line, script_block)
-| table _time, host, proc, dst_ip, dst_port, payload
